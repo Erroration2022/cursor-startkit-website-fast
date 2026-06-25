@@ -1,9 +1,14 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { site } from "@/lib/site-content";
 
 export function Header() {
+  const pathname = usePathname();
+
   return (
-    <header className="sticky top-0 z-50 border-b border-border/80 bg-background/90 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-border/80 bg-surface/95 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4">
         <Link href="/" className="flex flex-col leading-none">
           <span className="font-serif text-xl font-semibold tracking-tight text-foreground">
@@ -16,26 +21,63 @@ export function Header() {
 
         <nav
           aria-label="Main navigation"
-          className="hidden items-center gap-8 sm:flex"
+          className="hidden items-center gap-6 md:flex"
         >
-          {site.nav.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="text-sm font-medium text-muted transition-colors hover:text-accent"
-            >
-              {item.label}
-            </a>
-          ))}
+          {site.nav.map((item) => {
+            const isActive =
+              item.href === "/"
+                ? pathname === "/"
+                : pathname.startsWith(item.href);
+
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`text-sm font-medium transition-colors ${
+                  isActive
+                    ? "text-accent"
+                    : "text-muted hover:text-accent"
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
 
-        <a
-          href={`tel:${site.phone.replace(/\D/g, "")}`}
-          className="rounded-full bg-accent px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-accent/90"
+        <Link
+          href="/contact"
+          className="rounded-full bg-accent px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-dark"
         >
-          Call to Reserve
-        </a>
+          Reserve
+        </Link>
       </div>
+
+      <nav
+        aria-label="Mobile navigation"
+        className="flex gap-1 overflow-x-auto border-t border-border/60 px-4 py-2 md:hidden"
+      >
+        {site.nav.map((item) => {
+          const isActive =
+            item.href === "/"
+              ? pathname === "/"
+              : pathname.startsWith(item.href);
+
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
+                isActive
+                  ? "bg-accent text-white"
+                  : "bg-background text-muted"
+              }`}
+            >
+              {item.label}
+            </Link>
+          );
+        })}
+      </nav>
     </header>
   );
 }
