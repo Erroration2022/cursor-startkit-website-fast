@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { CartButton } from "@/components/cart/cart-button";
 import { site } from "@/lib/site-content";
 
 export function Header() {
@@ -45,12 +46,15 @@ export function Header() {
           })}
         </nav>
 
-        <Link
-          href="/contact"
-          className="rounded-full bg-accent px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-dark"
-        >
-          Reserve
-        </Link>
+        <div className="flex items-center gap-2">
+          <CartButton />
+          <Link
+            href="/menu"
+            className="hidden rounded-full bg-accent px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-dark sm:inline-flex"
+          >
+            Order online
+          </Link>
+        </div>
       </div>
 
       <nav

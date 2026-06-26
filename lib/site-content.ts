@@ -87,19 +87,19 @@ export const chef = {
 
 export const featuredDishes = [
   {
-    name: "Chef's Yakitori Moriawase",
-    nameJa: "焼鳥盛り合わせ",
+    name: "Yakitori Moriawase",
+    nameJa: "盛り合わせ",
     description: "Assorted charcoal-grilled skewers — thigh, skin, and negima.",
     image: "/images/food-spread.png",
   },
   {
-    name: "Seasonal Sashimi Plate",
-    nameJa: "旬の刺身盛り",
-    description: "Daily selection of sample-market fish, wasabi, and house soy.",
+    name: "Chirashi Bowl",
+    nameJa: "ちらし丼",
+    description: "Assorted sashimi over seasoned sushi rice.",
     image: "/images/food-spread.png",
   },
   {
-    name: "House Tonkotsu Ramen",
+    name: "Tonkotsu Ramen",
     nameJa: "豚骨ラーメン",
     description: "Slow-simmered broth, chashu, ajitama egg, and fresh noodles.",
     image: "/images/food-spread.png",

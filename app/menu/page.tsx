@@ -21,9 +21,11 @@ export default function MenuPage() {
       <PageHero
         title="Seasonal menu"
         titleJa="お品書き"
-        subtitle={`${totalItems} sample dishes across ${menuCategories.length} categories — crafted for sharing, sipping, and savoring at an unhurried pace.`}
+        subtitle={`${totalItems} sample dishes — add to cart, adjust quantities, and preview Square & Clover checkout UI.`}
         image="/images/food-spread.png"
         imageAlt="Fictional Japanese izakaya food spread"
+        primaryCta={{ label: "Start ordering", href: "#small-plates" }}
+        secondaryCta={{ label: "View cart", href: "/checkout" }}
       />
 
       <section className="mx-auto max-w-6xl px-6 pb-8">

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Noto_Serif_JP } from "next/font/google";
+import { CartShell } from "@/components/cart/cart-shell";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { SampleBanner } from "@/components/sample-banner";
@@ -41,10 +42,12 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${notoSerif.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
-        <SampleBanner />
-        <Header />
-        <main className="flex-1">{children}</main>
-        <Footer />
+        <CartShell>
+          <SampleBanner />
+          <Header />
+          <main className="flex-1">{children}</main>
+          <Footer />
+        </CartShell>
       </body>
     </html>
   );
