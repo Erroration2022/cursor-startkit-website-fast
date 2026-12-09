@@ -53,9 +53,22 @@ function emitCartChange() {
 }
 
 function subscribeCart(listener: () => void) {
+  const onStorage = (event: StorageEvent) => {
+    if (event.key !== STORAGE_KEY) return;
+    cachedRaw = null;
+    listener();
+  };
+
+  if (typeof window !== "undefined") {
+    window.addEventListener("storage", onStorage);
+  }
+
   cartListeners = [...cartListeners, listener];
   return () => {
     cartListeners = cartListeners.filter((l) => l !== listener);
+    if (typeof window !== "undefined") {
+      window.removeEventListener("storage", onStorage);
+    }
   };
 }
 
